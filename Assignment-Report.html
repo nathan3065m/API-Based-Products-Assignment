@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>API Based Products — Assignment Report</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Fira+Code:wght@400;500&display=swap');
+
+  :root {
+    --primary: #1a56db;
+    --primary-light: #e8f0fe;
+    --text: #1f2937;
+    --text-light: #6b7280;
+    --border: #e5e7eb;
+    --bg-code: #f8f9fa;
+    --accent: #059669;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 11pt;
+    padding: 0;
+  }
+
+  @page {
+    size: A4;
+    margin: 20mm 18mm 20mm 18mm;
+  }
+
+  .page-break { page-break-before: always; }
+
+  /* ── Cover Page ──────────────────────────── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    text-align: center;
+    page-break-after: always;
+  }
+  .cover .university {
+    font-size: 20pt;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+  .cover .dept {
+    font-size: 12pt;
+    color: var(--text-light);
+    margin-bottom: 48px;
+  }
+  .cover .title {
+    font-size: 28pt;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+  }
+  .cover .subtitle {
+    font-size: 14pt;
+    color: var(--text-light);
+    margin-bottom: 64px;
+  }
+  .cover .info-table {
+    text-align: left;
+    font-size: 11pt;
+    border-collapse: collapse;
+  }
+  .cover .info-table td {
+    padding: 6px 16px;
+  }
+  .cover .info-table td:first-child {
+    font-weight: 600;
+    color: var(--text-light);
+  }
+
+  /* ── Headings ────────────────────────────── */
+  h1 {
+    font-size: 22pt;
+    font-weight: 700;
+    color: var(--primary);
+    border-bottom: 3px solid var(--primary);
+    padding-bottom: 8px;
+    margin: 24px 0 16px;
+  }
+  h2 {
+    font-size: 15pt;
+    font-weight: 700;
+    color: var(--text);
+    margin: 20px 0 10px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 4px;
+  }
+  h3 {
+    font-size: 12pt;
+    font-weight: 600;
+    color: var(--text);
+    margin: 14px 0 8px;
+  }
+
+  /* ── Code blocks ─────────────────────────── */
+  pre {
+    background: var(--bg-code);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 12px 16px;
+    font-family: 'Fira Code', monospace;
+    font-size: 9pt;
+    line-height: 1.5;
+    overflow-x: auto;
+    margin: 10px 0;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  code {
+    font-family: 'Fira Code', monospace;
+    font-size: 9pt;
+    background: var(--bg-code);
+    padding: 2px 5px;
+    border-radius: 3px;
+  }
+
+  /* ── Tables ──────────────────────────────── */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 10pt;
+  }
+  th {
+    background: var(--primary);
+    color: white;
+    font-weight: 600;
+    text-align: left;
+    padding: 8px 12px;
+  }
+  td {
+    padding: 7px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  tr:nth-child(even) td {
+    background: #f9fafb;
+  }
+
+  /* ── Lists ───────────────────────────────── */
+  ul, ol {
+    margin: 8px 0;
+    padding-left: 24px;
+  }
+  li {
+    margin: 4px 0;
+  }
+
+  p {
+    margin: 8px 0;
+  }
+
+  .note {
+    background: #eff6ff;
+    border-left: 4px solid var(--primary);
+    padding: 10px 14px;
+    margin: 12px 0;
+    border-radius: 0 6px 6px 0;
+    font-size: 10pt;
+  }
+
+  .toc {
+    page-break-after: always;
+  }
+  .toc ul {
+    list-style: none;
+    padding-left: 0;
+  }
+  .toc li {
+    padding: 4px 0;
+    border-bottom: 1px dotted var(--border);
+  }
+  .toc li span.page {
+    float: right;
+    color: var(--text-light);
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--              COVER PAGE                     -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="cover">
+  <div class="university">BITS Pilani</div>
+  <div class="dept">M.Tech Software Engineering</div>
+  <div class="title">API Based Products</div>
+  <div class="subtitle">Assignment Report</div>
+  <table class="info-table">
+    <tr><td>Subject</td><td>API Based Products</td></tr>
+    <tr><td>Program</td><td>M.Tech Software Engineering</td></tr>
+    <tr><td>Semester</td><td>Current Semester, 2026</td></tr>
+    <tr><td>Date</td><td>April 27, 2026</td></tr>
+  </table>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--            TABLE OF CONTENTS                -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="toc">
+  <h1>Table of Contents</h1>
+  <ul>
+    <li>Question 1 — OpenAPI 3.1.1 Specification for Record Label API <span class="page">[10 Marks]</span></li>
+    <li>&emsp;1.1 Introduction</li>
+    <li>&emsp;1.2 API Design Decisions</li>
+    <li>&emsp;1.3 OpenAPI Specification (YAML)</li>
+    <li>&emsp;1.4 Endpoint Summary</li>
+    <li>Question 2 — Kong API Gateway: Rate & Request Size Limiting <span class="page">[6 Marks]</span></li>
+    <li>&emsp;2.1 Introduction</li>
+    <li>&emsp;2.2 Setup (Docker Compose)</li>
+    <li>&emsp;2.3 Kong Declarative Configuration</li>
+    <li>&emsp;2.4 Testing Rate Limiting</li>
+    <li>&emsp;2.5 Testing Request Size Limiting</li>
+    <li>Question 3 — Book Info Service: REST, RPC, GraphQL <span class="page">[9 Marks]</span></li>
+    <li>&emsp;3.1 Introduction</li>
+    <li>&emsp;3.2 REST Implementation</li>
+    <li>&emsp;3.3 RPC Implementation</li>
+    <li>&emsp;3.4 GraphQL Implementation</li>
+    <li>&emsp;3.5 Test Results</li>
+    <li>&emsp;3.6 Paradigm Comparison</li>
+  </ul>
+</div>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--         QUESTION 1 — OpenAPI Spec           -->
+<!-- ═══════════════════════════════════════════ -->
+<h1>Question 1 — OpenAPI 3.1.1 Specification (10 Marks)</h1>
+
+<h2>1.1 Introduction</h2>
+<p>This section presents an OpenAPI 3.1.1 specification for a <strong>Record Label API</strong>. The API manages a database of artists with the following information: artist name, genre, number of albums published, and a unique username. The API is secured using <strong>HTTP Basic Authentication</strong> and supports pagination for efficient data retrieval.</p>
+
+<h2>1.2 API Design Decisions</h2>
+<table>
+  <tr><th>Decision</th><th>Rationale</th></tr>
+  <tr><td>Basic Authentication</td><td>Applied globally via <code>securitySchemes</code> so all endpoints require valid credentials</td></tr>
+  <tr><td>Pagination via <code>offset</code> &amp; <code>limit</code></td><td>Allows clients to control page number and page size, reducing payload for large datasets</td></tr>
+  <tr><td><code>{artistname}</code> path param</td><td>Maps to the <code>artistUsername</code> field — unique identifier for each artist</td></tr>
+  <tr><td>Separate <code>ArtistInput</code> schema</td><td>Decouples creation payloads from response models, following best practices</td></tr>
+  <tr><td>Comprehensive status codes</td><td>200, 201, 400, 401, 404, 500 — covering success and all error scenarios</td></tr>
+</table>
+
+<h2>1.3 OpenAPI Specification</h2>
+<p>File: <code>Q1-OpenAPI-Spec/record-label-api.yaml</code></p>
+
+<pre>openapi: "3.1.1"
+info:
+  title: Record Label API
+  description: API for managing artists signed under a record label.
+  version: "1.0.0"
+
+servers:
+  - url: https://api.recordlabel.com/v1
+    description: Production server
+  - url: http://localhost:3000/v1
+    description: Local development server
+
+security:
+  - basicAuth: []
+
+paths:
+  /artists:
+    get:
+      summary: Get a list of artists
+      operationId: listArtists
+      parameters:
+        - name: offset
+          in: query
+          description: Page number (0-indexed)
+          schema:
+            type: integer
+            minimum: 0
+            default: 0
+        - name: limit
+          in: query
+          description: Max records per page
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 10
+      responses:
+        "200":
+          description: Paginated list of artists
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ArtistListResponse"
+        "401":
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Error"
+        "500":
+          description: Internal Server Error
+
+    post:
+      summary: Add a new artist
+      operationId: createArtist
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ArtistInput"
+      responses:
+        "201":
+          description: Artist created successfully
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Artist"
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+
+  /artists/{artistname}:
+    get:
+      summary: Get artist by username
+      operationId: getArtistByUsername
+      parameters:
+        - name: artistname
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Artist details
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Artist"
+        "401":
+          description: Unauthorized
+        "404":
+          description: Artist not found
+
+components:
+  securitySchemes:
+    basicAuth:
+      type: http
+      scheme: basic
+
+  schemas:
+    Artist:
+      type: object
+      required: [artistName, artistGenre, numberOfAlbums, artistUsername]
+      properties:
+        artistName:
+          type: string
+        artistGenre:
+          type: string
+        numberOfAlbums:
+          type: integer
+          minimum: 0
+        artistUsername:
+          type: string
+
+    ArtistInput:
+      type: object
+      required: [artistName, artistGenre, numberOfAlbums, artistUsername]
+      properties:
+        artistName:
+          type: string
+        artistGenre:
+          type: string
+        numberOfAlbums:
+          type: integer
+          minimum: 0
+        artistUsername:
+          type: string
+
+    ArtistListResponse:
+      type: object
+      properties:
+        total:
+          type: integer
+        offset:
+          type: integer
+        limit:
+          type: integer
+        artists:
+          type: array
+          items:
+            $ref: "#/components/schemas/Artist"
+
+    Error:
+      type: object
+      properties:
+        code:
+          type: integer
+        message:
+          type: string</pre>
+
+<h2>1.4 Endpoint Summary</h2>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th><th>Status Codes</th></tr>
+  <tr><td>GET</td><td>/artists</td><td>List all artists (paginated)</td><td>200, 401, 500</td></tr>
+  <tr><td>POST</td><td>/artists</td><td>Create a new artist</td><td>201, 400, 401, 500</td></tr>
+  <tr><td>GET</td><td>/artists/{artistname}</td><td>Get artist by username</td><td>200, 401, 404, 500</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--      QUESTION 2 — Kong API Gateway          -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-break"></div>
+<h1>Question 2 — Kong API Gateway (6 Marks)</h1>
+
+<h2>2.1 Introduction</h2>
+<p>This section demonstrates <strong>rate limiting</strong> and <strong>request size limiting</strong> using the <strong>Kong API Gateway</strong>. Kong is deployed in <strong>DB-less (declarative) mode</strong> using Docker, making the setup reproducible and lightweight.</p>
+
+<h2>2.2 Setup — Docker Compose</h2>
+<p>File: <code>Q2-Kong-Gateway/docker-compose.yml</code></p>
+<pre>version: "3.8"
+
+services:
+  kong:
+    image: kong:3.9
+    container_name: kong-gateway
+    environment:
+      KONG_DATABASE: "off"
+      KONG_DECLARATIVE_CONFIG: /kong/declarative/kong.yml
+      KONG_PROXY_ACCESS_LOG: /dev/stdout
+      KONG_ADMIN_ACCESS_LOG: /dev/stdout
+      KONG_PROXY_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_ERROR_LOG: /dev/stderr
+      KONG_ADMIN_LISTEN: 0.0.0.0:8001
+      KONG_PROXY_LISTEN: 0.0.0.0:8000
+    volumes:
+      - ./kong.yml:/kong/declarative/kong.yml:ro
+    ports:
+      - "8000:8000"   # Proxy port
+      - "8001:8001"   # Admin API port</pre>
+
+<h2>2.3 Kong Declarative Configuration</h2>
+<p>File: <code>Q2-Kong-Gateway/kong.yml</code></p>
+<pre>_format_version: "3.0"
+
+services:
+  - name: mock-api-service
+    url: http://httpbin.org
+    routes:
+      - name: mock-api-route
+        paths:
+          - /mock
+        strip_path: true
+    plugins:
+      # Rate Limiting — 5 requests per minute
+      - name: rate-limiting
+        config:
+          minute: 5
+          policy: local
+          fault_tolerant: true
+          hide_client_headers: false
+
+      # Request Size Limiting — max 1 KB body
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 1
+          size_unit: kilobytes
+          require_content_length: false</pre>
+
+<h2>2.4 Testing Rate Limiting</h2>
+<p>After running <code>docker compose up -d</code>, send repeated requests:</p>
+<pre># First 5 requests succeed (HTTP 200)
+curl -i http://localhost:8000/mock/get
+
+# Response headers show rate limit info:
+# X-RateLimit-Limit-Minute: 5
+# X-RateLimit-Remaining-Minute: 4
+
+# 6th request within the same minute returns HTTP 429
+curl -i http://localhost:8000/mock/get
+# HTTP/1.1 429 Too Many Requests
+# {"message":"API rate limit exceeded"}</pre>
+
+<div class="note">
+  <strong>Rate Limit Headers:</strong> Kong automatically adds <code>X-RateLimit-Limit-Minute</code> and <code>X-RateLimit-Remaining-Minute</code> headers to every response, allowing clients to track their remaining quota.
+</div>
+
+<h2>2.5 Testing Request Size Limiting</h2>
+<pre># Small payload (succeeds — HTTP 200)
+curl -i -X POST http://localhost:8000/mock/post \
+  -H "Content-Type: application/json" \
+  -d '{"name":"test"}'
+
+# Large payload &gt; 1 KB (fails — HTTP 413)
+curl -i -X POST http://localhost:8000/mock/post \
+  -H "Content-Type: application/json" \
+  -d '{"data":"AAAA...repeated to exceed 1 KB..."}'
+# HTTP/1.1 413 Request Entity Too Large
+# {"message":"Request size limit exceeded"}</pre>
+
+<table>
+  <tr><th>Plugin</th><th>Setting</th><th>Value</th><th>Effect</th></tr>
+  <tr><td>rate-limiting</td><td>minute</td><td>5</td><td>Max 5 requests/minute; 6th returns 429</td></tr>
+  <tr><td>request-size-limiting</td><td>allowed_payload_size</td><td>1 KB</td><td>Bodies &gt; 1 KB return 413</td></tr>
+</table>
+
+<!-- ═══════════════════════════════════════════ -->
+<!--      QUESTION 3 — Book Info Service         -->
+<!-- ═══════════════════════════════════════════ -->
+<div class="page-break"></div>
+<h1>Question 3 — Book Info Service (9 Marks)</h1>
+
+<h2>3.1 Introduction</h2>
+<p>This section implements a <strong>"Book Info Service"</strong> that exposes the same book data through three different API paradigms: <strong>REST</strong>, <strong>RPC</strong>, and <strong>GraphQL</strong>. The service is built with <strong>Node.js</strong> and <strong>Express</strong>.</p>
+
+<h3>Technology Stack</h3>
+<table>
+  <tr><th>Technology</th><th>Purpose</th></tr>
+  <tr><td>Node.js + Express</td><td>HTTP server and routing</td></tr>
+  <tr><td>graphql + graphql-http</td><td>GraphQL schema and handler</td></tr>
+</table>
+
+<h3>Sample Data</h3>
+<pre>[
+  { "id": 1, "title": "Attitude Is Everything", "author": "Jeff Keller", "year": 1999, "genre": "Self Help" },
+  { "id": 2, "title": "Atomic Habits", "author": "James Clear", "year": 2018, "genre": "Self Help" },
+  { "id": 3, "title": "The Power of Your Subconscious Mind", "author": "Joseph Murphy", "year": 1963, "genre": "Self Help" },
+  { "id": 4, "title": "Think and Grow Rich", "author": "Napoleon Hill", "year": 1937, "genre": "Personal Development" },
+  { "id": 5, "title": "The 7 Habits of Highly Effective People", "author": "Stephen R. Covey", "year": 1989, "genre": "Self Help" }
+]</pre>
+
+<h2>3.2 REST Implementation</h2>
+<p>File: <code>Q3-Book-Info-Service/routes/rest.js</code></p>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>GET</td><td>/rest/books</td><td>Retrieve all books</td></tr>
+  <tr><td>GET</td><td>/rest/books/:id</td><td>Retrieve a single book by ID</td></tr>
+  <tr><td>POST</td><td>/rest/books</td><td>Create a new book</td></tr>
+</table>
+
+<h3>Example — GET /rest/books/1</h3>
+<pre>$ curl http://localhost:3000/rest/books/1
+
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "title": "Attitude Is Everything",
+    "author": "Jeff Keller",
+    "year": 1999,
+    "genre": "Self Help"
+  }
+}</pre>
+
+<h2>3.3 RPC Implementation</h2>
+<p>File: <code>Q3-Book-Info-Service/routes/rpc.js</code></p>
+<table>
+  <tr><th>Method</th><th>Endpoint</th><th>Description</th></tr>
+  <tr><td>POST</td><td>/rpc/getBook</td><td>Get a book (pass <code>{"id": 1}</code> in body)</td></tr>
+  <tr><td>POST</td><td>/rpc/createBook</td><td>Create a new book</td></tr>
+</table>
+
+<h3>Example — POST /rpc/getBook</h3>
+<pre>$ curl -X POST http://localhost:3000/rpc/getBook \
+  -H "Content-Type: application/json" -d '{"id": 1}'
+
+{
+  "success": true,
+  "data": {
+    "id": 1,
+    "title": "Attitude Is Everything",
+    "author": "Jeff Keller",
+    "year": 1999,
+    "genre": "Self Help"
+  }
+}</pre>
+
+<h2>3.4 GraphQL Implementation</h2>
+<p>File: <code>Q3-Book-Info-Service/graphql/schema.js</code></p>
+
+<h3>Schema</h3>
+<pre>type Book {
+  id: Int
+  title: String
+  author: String
+  year: Int
+  genre: String
+}
+
+type Query {
+  book(id: Int!): Book
+  books: [Book]
+}
+
+type Mutation {
+  createBook(title: String!, author: String!, year: Int, genre: String): Book
+}</pre>
+
+<h3>Example — GraphQL Query</h3>
+<pre>$ curl -X POST http://localhost:3000/graphql \
+  -H "Content-Type: application/json" \
+  -d '{"query": "{ book(id: 1) { title author } }"}'
+
+{
+  "data": {
+    "book": {
+      "title": "Attitude Is Everything",
+      "author": "Jeff Keller"
+    }
+  }
+}</pre>
+
+<div class="note">
+  <strong>Key Observation:</strong> Notice that GraphQL returns <em>only</em> the fields requested (<code>title</code> and <code>author</code>), whereas REST and RPC return all fields. This demonstrates GraphQL's ability to eliminate over-fetching.
+</div>
+
+<h2>3.5 Test Results</h2>
+<p>All three paradigms return <strong>identical data</strong> for the same book (id: 1):</p>
+<table>
+  <tr><th>Paradigm</th><th>Request</th><th>Title Returned</th><th>Author Returned</th><th>Status</th></tr>
+  <tr><td>REST</td><td>GET /rest/books/1</td><td>Attitude Is Everything</td><td>Jeff Keller</td><td>✅ Pass</td></tr>
+  <tr><td>RPC</td><td>POST /rpc/getBook {id:1}</td><td>Attitude Is Everything</td><td>Jeff Keller</td><td>✅ Pass</td></tr>
+  <tr><td>GraphQL</td><td>POST /graphql { book(id:1) { title author } }</td><td>Attitude Is Everything</td><td>Jeff Keller</td><td>✅ Pass</td></tr>
+</table>
+
+<div class="page-break"></div>
+<h2>3.6 Paradigm Comparison</h2>
+
+<table>
+  <tr><th>Criteria</th><th>REST</th><th>RPC</th><th>GraphQL</th></tr>
+  <tr><td>Architecture</td><td>Resource-oriented</td><td>Action-oriented</td><td>Query-oriented</td></tr>
+  <tr><td>Endpoints</td><td>Multiple (per resource)</td><td>Multiple (per action)</td><td>Single (/graphql)</td></tr>
+  <tr><td>HTTP Methods</td><td>GET, POST, PUT, DELETE</td><td>Primarily POST</td><td>Primarily POST</td></tr>
+  <tr><td>Over-fetching</td><td>High</td><td>Medium</td><td>None</td></tr>
+  <tr><td>Under-fetching</td><td>High (multiple round-trips)</td><td>Medium</td><td>None</td></tr>
+  <tr><td>Caching</td><td>Excellent (HTTP GET)</td><td>Limited</td><td>Limited (needs special tools)</td></tr>
+  <tr><td>Error Handling</td><td>HTTP status codes</td><td>HTTP status codes</td><td>Always 200; errors in body</td></tr>
+  <tr><td>Discoverability</td><td>OpenAPI/Swagger</td><td>External docs</td><td>Built-in introspection</td></tr>
+  <tr><td>Best For</td><td>Public CRUD APIs</td><td>Internal microservices</td><td>Complex frontend data needs</td></tr>
+</table>
+
+<h3>When to Use Each Paradigm</h3>
+<ul>
+  <li><strong>REST:</strong> Ideal for public-facing APIs with standard CRUD operations. Leverages HTTP semantics and caching natively.</li>
+  <li><strong>RPC:</strong> Best suited for internal service-to-service communication where performance and simplicity matter more than resource semantics.</li>
+  <li><strong>GraphQL:</strong> Optimal for modern frontend applications where clients need fine-grained control over the data they receive, minimizing network overhead.</li>
+</ul>
+
+<h3>Conclusion</h3>
+<p>In practice, many organizations adopt a hybrid approach — using REST for external APIs, RPC for internal microservices, and GraphQL as an API gateway aggregating data from multiple backends. The choice depends on the specific use case, team expertise, and performance requirements.</p>
+
+</body>
+</html>

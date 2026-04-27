@@ -1,0 +1,27 @@
+_format_version: "3.0"
+
+services:
+  - name: mock-api-service
+    url: http://httpbin.org
+    routes:
+      - name: mock-api-route
+        paths:
+          - /mock
+        strip_path: true
+    plugins:
+      # ── Rate Limiting Plugin ─────────────────────────
+      # Limits consumers to 5 requests per minute
+      - name: rate-limiting
+        config:
+          minute: 5
+          policy: local
+          fault_tolerant: true
+          hide_client_headers: false
+
+      # ── Request Size Limiting Plugin ─────────────────
+      # Limits request body size to 1 KB
+      - name: request-size-limiting
+        config:
+          allowed_payload_size: 1
+          size_unit: kilobytes
+          require_content_length: false

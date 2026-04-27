@@ -1,0 +1,18 @@
+{
+  "name": "book-info-service",
+  "version": "1.0.0",
+  "description": "A Book Info Service demonstrating REST, RPC, and GraphQL API paradigms",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "keywords": ["rest", "rpc", "graphql", "api", "books"],
+  "author": "BITS Pilani - API Based Products",
+  "license": "MIT",
+  "dependencies": {
+    "express": "^4.21.0",
+    "graphql": "^16.9.0",
+    "graphql-http": "^1.22.0"
+  }
+}
