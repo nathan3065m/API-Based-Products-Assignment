@@ -525,7 +525,22 @@ curl -i -X POST http://localhost:8000/mock/post \
   <tr><td>graphql + graphql-http</td><td>GraphQL schema and handler</td></tr>
 </table>
 
+<h3>Project Structure</h3>
+<pre>Q3-Book-Info-Service/
+├── data/
+│   └── books.js            # Book data (JS module)
+├── routes/
+│   ├── graphql.js          # GraphQL route handler
+│   ├── rest.js             # REST route handler
+│   └── rpc.js              # RPC route handler
+├── schema/
+│   └── bookSchema.js       # GraphQL schema definition
+├── comparison.md           # API paradigm comparison
+├── package.json
+└── server.js               # Express entry point</pre>
+
 <h3>Sample Data</h3>
+<p>File: <code>Q3-Book-Info-Service/data/books.js</code></p>
 <pre>[
   { "id": 1, "title": "Attitude Is Everything", "author": "Jeff Keller", "year": 1999, "genre": "Self Help" },
   { "id": 2, "title": "Atomic Habits", "author": "James Clear", "year": 2018, "genre": "Self Help" },
@@ -581,7 +596,7 @@ curl -i -X POST http://localhost:8000/mock/post \
 }</pre>
 
 <h2>3.4 GraphQL Implementation</h2>
-<p>File: <code>Q3-Book-Info-Service/graphql/schema.js</code></p>
+<p>Schema: <code>Q3-Book-Info-Service/schema/bookSchema.js</code> | Route: <code>Q3-Book-Info-Service/routes/graphql.js</code></p>
 
 <h3>Schema</h3>
 <pre>type Book {

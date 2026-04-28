@@ -1,17 +1,13 @@
 const express = require("express");
-const { createHandler } = require("graphql-http/lib/use/express");
-const { buildSchema } = require("graphql");
-const fs = require("fs");
 const path = require("path");
 
 // ── Import route creators ──────────────────────────
 const createRestRouter = require("./routes/rest");
 const createRpcRouter = require("./routes/rpc");
-const createSchema = require("./graphql/schema");
+const createGraphQLRouter = require("./routes/graphql");
 
 // ── Load sample data ───────────────────────────────
-const booksPath = path.join(__dirname, "data", "books.json");
-let books = JSON.parse(fs.readFileSync(booksPath, "utf-8"));
+const books = require("./data/books");
 
 // ── Create Express app ─────────────────────────────
 const app = express();
@@ -33,8 +29,7 @@ app.use("/rpc", createRpcRouter(books));
 // ════════════════════════════════════════════════════
 //  3. GraphQL Endpoint (/graphql)
 // ════════════════════════════════════════════════════
-const schema = createSchema(books);
-app.all("/graphql", createHandler({ schema }));
+app.use("/graphql", createGraphQLRouter(books));
 
 // ── Root endpoint — API info ───────────────────────
 app.get("/", (req, res) => {
